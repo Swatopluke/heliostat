@@ -1,0 +1,7 @@
+# Runtime
+
+`index.html` → `src/main.ts` binds stable DOM controls and camera. Only `src/worker.ts` advances `Game`. Commands cross by structured clone, in order. Each reply contains state and measured step cost; save the state, never the timings. Speed is a batch size, never Δt. A hidden tab pauses, no offline deaths. The main thread can estimate a proposed flight from a snapshot; worker rechecks before launch.
+
+`src/model.ts` is the wire and component boundary. System contains star, flat bodies with parent links and a belt; string ID is identity. `src/world.ts` generates the chosen system from the seed, drawing primary, planet and satellite records. The chart derives phase rather than persisting positions. Detailed sprites are display-only. `src/life.ts` owns aggregate crew, stocks and ordered module slots in one habitat, not individual people. Each hour account for power, demand and recovery, production, thermal and dose changes and damage, then advance any mission, check failure/arrival and increment time. `src/flight.ts` estimates parts and routes. `src/game.ts` validates player commands and coordinates these systems. No stochastic wall time. Rendering and view switches never enter the integrator. Offscreen base keeps the same aggregate math, other bodies have no active ecology.
+
+Unit tests live next to modules, browser tests in `e2e/`, source notes in `docs/`, deploy workflow in `.github/workflows/`, PWA assets in `public/`. See `PLAN.md` for acceptance and `docs/adr/` for tradeoffs.
