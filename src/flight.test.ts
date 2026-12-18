@@ -193,6 +193,7 @@ describe('route', () => {
     const { earth, mars, world } = interplanetaryWorld()
     const heavy: Ship = { engines: 8, tanks: 8, supplies: 8, shields: 8 }
     const r = route(world, earth, mars, heavy)
+    console.log('DEBUG', earth.axis, mars.axis, earth.parent, mars.parent, world.star.name, world.star.mass, r.need, r.hours, r.dv, r.reason)
 
     expect(r.reason).toBe('')
     const expected = hohmann(G * M_SUN, earth.axis, mars.axis)
