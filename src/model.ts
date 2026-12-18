@@ -87,7 +87,12 @@ export interface Game {
   base: Base | null;
   ship: Ship;
   target: string;
-  flight: null | { total: number; remaining: number; dose: number };
+  flight: null | {
+    total: number;
+    remaining: number;
+    dose: number;
+    perHour: number;
+  };
   result: "" | "lost" | "arrived";
 }
 export type Command =

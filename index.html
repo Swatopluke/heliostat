@@ -1,3 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f17"><title>Heliostat · First crossing</title></head><body>
-<!-- THESIS: A living orbital chart, not a menu. OWN-WORLD: graphite plotting surface, amber command keys, ice blue telemetry. STORY: find ground, build a home, cross space. FIRST VIEWPORT: chart beside a landing dossier with action. FORM: mission control, brief-pinned. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
-<div id="app"><h1>Heliostat</h1><p>Preparing flight instruments…</p></div><script type="module" src="./src/main.ts"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#090f17" />
+    <title>Heliostat · First crossing</title>
+  </head>
+  <body>
+    <!-- THESIS: A living orbital chart, not a menu. OWN-WORLD: graphite plotting surface, amber command keys, ice blue telemetry. STORY: find ground, build a home, cross space. FIRST VIEWPORT: chart beside a landing dossier with action. FORM: mission control, brief-pinned. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
+    <div id="app">
+      <header class="topbar">
+        <p class="brand">Heliostat · First Crossing</p>
+        <span class="clock" id="clock">hour 0</span>
+        <span class="spacer"></span>
+        <div class="speed" id="speed">
+          <button data-speed="0">pause</button>
+          <button data-speed="1" aria-pressed="true">1×</button>
+          <button data-speed="6">6×</button>
+          <button data-speed="24">24×</button>
+        </div>
+      </header>
+      <main>
+        <section class="stage">
+          <canvas id="sky" width="900" height="520"></canvas>
+          <div class="help" id="help">
+            Choose a seed, survey a body, then build.
+          </div>
+          <div class="hud">
+            <span><b id="hud-crew">–</b> crew</span
+            ><span><b id="hud-o2">–</b> O₂</span
+            ><span><b id="hud-power">–</b> power</span>
+          </div>
+        </section>
+        <aside class="panel" id="panel"></aside>
+      </main>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
