@@ -1,0 +1,20 @@
+{
+  "name": "heliostat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "test": "vitest run --exclude e2e/**",
+    "e2e": "playwright test",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "vite": "^8.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0",
+    "prettier": "^3.6.0",
+    "@types/node": "^24.0.0"
+  }
+}
