@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base=./",
-    "test": "vitest run --exclude e2e/**",
+    "test": "vitest run",
     "e2e": "playwright test",
     "preview": "vite preview"
   },

@@ -14,6 +14,8 @@
   autosave; mobile topbar no longer overflows (fixes Playwright mobile e2e).
 - e2e full loop (deploy -> build -> launch -> arrive -> reload) green on desktop
   and mobile; vitest excludes e2e; store test rewritten to the real API.
+- CI fix: `npm test` no longer passes a redundant `--exclude`, which made Vitest
+  find zero test files in CI; exclusion lives in `vitest.config.ts` instead.
 - Performance: headed Chromium ~50 fps, headless SwiftShader ~24 fps (software
   rasterisation ceiling, not the app); frame-pacing e2e asserts against the
   headless ceiling so CI is stable. Pages switched to the Actions artifact
