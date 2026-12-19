@@ -91,14 +91,18 @@ function isBody(value: Body | null | undefined): value is Body {
  * body masses are kilograms. Returns null when the mass is unusable.
  */
 function centralMass(world: System, id: string): number | null {
+  // Returns the gravitational parameter mu = G * mass, matching what the
+  // two-body path resolver expects. Star masses are stored in solar masses;
+  // body masses are kilograms.
   if (id === world.star.name) {
     const solar = world.star.mass;
     if (!Number.isFinite(solar) || solar <= 0) return null;
-    return solar > 1e20 ? solar : solar * M_SUN;
+    const kg = solar > 1e20 ? solar : solar * M_SUN;
+    return Number.isFinite(kg) ? G * kg : null;
   }
   const body = world.bodies.find((candidate) => candidate.id === id);
   return body !== undefined && Number.isFinite(body.mass) && body.mass > 0
-    ? body.mass
+    ? G * body.mass
     : null;
 }
 

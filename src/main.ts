@@ -47,11 +47,13 @@ function bodyPos(b: Body, hour: number) {
   px = 450 + Math.cos(a) * r;
   py = 260 + Math.sin(a) * r * 0.62;
   if (b.parent) {
-    const p = game.world.bodies.find((x) => x.id === b.parent)!;
-    const pa = p.phase + (hour * 2 * Math.PI) / p.period;
-    const pr = 70 + Math.log10(1 + p.axis) * 26;
-    px = 450 + Math.cos(pa) * pr + Math.cos(a) * 26;
-    py = 260 + Math.sin(pa) * pr * 0.62 + Math.sin(a) * 16;
+    const p = game.world.bodies.find((x) => x.id === b.parent);
+    if (p) {
+      const pa = p.phase + (hour * 2 * Math.PI) / p.period;
+      const pr = 70 + Math.log10(1 + p.axis) * 26;
+      px = 450 + Math.cos(pa) * pr + Math.cos(a) * 26;
+      py = 260 + Math.sin(pa) * pr * 0.62 + Math.sin(a) * 16;
+    }
   }
   return { x: px, y: py };
 }

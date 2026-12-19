@@ -252,6 +252,30 @@ button.ghost:disabled {
 }
 
 @media (max-width: 720px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 6px 10px;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .clock {
+    font-size: 12px;
+  }
+
+  .speed {
+    order: 3;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .speed button {
+    min-width: 44px;
+  }
+
   main {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(180px, 48dvh) minmax(0, 1fr);
