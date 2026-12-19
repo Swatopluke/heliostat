@@ -241,6 +241,26 @@ button.ghost:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+/* Ship +/- steppers: 44px minimum touch target (was 25x26, untouchable). */
+button[data-dv] {
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: #101823;
+  color: var(--text);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+button[data-dv]:active {
+  background: #1b2634;
+}
+
 .statusline {
   padding: 0 14px 14px;
   font-size: 13px;
