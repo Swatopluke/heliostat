@@ -10,13 +10,11 @@ test("full loop: deploy, build, launch, arrive, persist", async ({ page }) => {
     await page.getByRole("button", { name: /Deploy/ }).click();
   await expect(page.getByText("habitat", { exact: false }).first()).toBeVisible();
 
-  // run fast while building
-  await page.getByRole("button", { name: "24×" }).click();
-
-  // build the survival chain through the deck
+  // build the survival chain while paused, then run fast
   for (const name of ["Reactor", "O₂ plant", "CO₂ scrubber", "Water recycler", "Farm", "Heat radiator", "Mine", "Radiation shield"]) {
     await page.getByRole("button", { name, exact: false }).first().click();
   }
+  await page.getByRole("button", { name: "24×" }).click();
 
   // launch to the moon
   await page.getByRole("button", { name: /Send ship to/ }).click();

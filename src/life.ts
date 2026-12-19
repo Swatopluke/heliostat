@@ -100,7 +100,6 @@ interface AirMeta {
 }
 
 const airMeta = new WeakMap<Base, AirMeta>()
-const tickClock = new WeakMap<Base, number>()
 const casualtyCause = new WeakMap<Base, string>()
 
 function has(base: Base, unit: Unit): boolean {
@@ -157,6 +156,7 @@ export function createBase(body: Body): Base {
     load: BASE_KW + CREW_KW * 4,
     online: true,
     warning: '',
+    lastHour: -1,
   }
   airMeta.set(b, { volume: CABIN_VOLUME_M3, n2: N2_FRACTION * nTotal })
   return b
@@ -211,35 +211,18 @@ export function build(base: Base, body: Body, slot: number, unit: Unit | null): 
 // ---------------------------------------------------------------------------
 
 export function step(base: Base, body: Body, hour: number): void {
-  const last = tickClock.get(base)
-  if (last === undefined) {
-    // First call may jump: simulate whole hours from 0 so a single call can
-    // run a long mission. One-hour loops still advance one hour per call.
-    if (hour <= 0) {
-      tick(base, body, 0)
-      tickClock.set(base, 1)
-      return
-    }
-    if (hour >= 24) {
-      // A first call of a day or more is a mission jump; smaller first calls
-      // remain a single-hour step, as the signature promises.
-      const end = Math.floor(hour)
-      for (let h = 0; h < end; h++) tick(base, body, h)
-      tickClock.set(base, end)
-      return
-    }
-    tick(base, body, hour)
-    tickClock.set(base, hour + 1)
+  if (base.crew <= 0) {
+    base.online = false
+    base.warning = 'colony lost'
     return
   }
-  if (hour <= last) {
-    tick(base, body, hour)
-    tickClock.set(base, hour + 1)
-    return
-  }
-  // A jump fast-forwards whole hours; a loop of one-hour calls is identical.
-  for (let h = last; h < hour; h++) tick(base, body, h)
-  tickClock.set(base, hour)
+  // Advance monotonically from the last simulated hour. The clock lives on the
+  // base so it survives cloning, save/load and the game loop's per-hour steps;
+  // a WeakMap keyed by object identity broke as soon as the base was cloned.
+  const start = base.lastHour + 1
+  if (start > hour) return
+  for (let h = start; h <= hour; h++) tick(base, body, h)
+  base.lastHour = hour
 }
 
 function tick(base: Base, body: Body, hour: number): void {

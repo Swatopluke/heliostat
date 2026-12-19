@@ -24,7 +24,15 @@ export function bodyById(g: Game, id: string): Body | undefined {
 export function land(g: Game, id: string): Game {
   const b = bodyById(g, id);
   if (!b || (b.kind !== "rock" && b.kind !== "ice")) return g;
-  return { ...g, base: createBase(b), target: b.id };
+  // Aim at a body the *current ship* can actually reach, so the first launch
+  // never silently refuses. Preference: a moon of the home world, then other
+  // bodies ordered by orbital radius, keeping the first valid route.
+  const candidates = g.world.bodies
+    .filter((x) => x.id !== b.id)
+    .sort((x, y) => x.axis - y.axis);
+  const target =
+    candidates.find((x) => !route(g.world, b, x, g.ship).reason)?.id ?? b.id;
+  return { ...g, base: createBase(b), target };
 }
 export function design(g: Game, ship: Ship): Game {
   return { ...g, ship };
@@ -56,9 +64,7 @@ export function stepHour(g: Game): Game {
   let h = g.hour;
   if (g.base) {
     const home = bodyById(g, g.base.site)!;
-    const base = structuredClone(g.base);
-    step(base, home, h);
-    g = { ...g, base };
+    step(g.base, home, h);
   }
   if (g.flight) {
     const f = g.flight;
@@ -68,7 +74,7 @@ export function stepHour(g: Game): Game {
     if (remaining === 0)
       return { ...g, flight: null, result: "arrived", hour: h + 1 };
   }
-  if (g.base && g.base.crew <= 0) return { ...g, result: "lost" };
+  if (g.base && g.base.crew <= 0) return { ...g, result: "lost", hour: h + 1 };
   return { ...g, hour: h + 1 };
 }
 export function stepGame(g: Game, hours: number): Game {

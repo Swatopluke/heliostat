@@ -61,6 +61,7 @@ export interface Base {
   load: number;
   online: boolean;
   warning: string;
+  lastHour: number;
 } // kg, kWh, K, mSv, %, kW
 export interface Ship {
   engines: number;
