@@ -16,6 +16,9 @@
   and mobile; vitest excludes e2e; store test rewritten to the real API.
 - CI fix: `npm test` no longer passes a redundant `--exclude`, which made Vitest
   find zero test files in CI; exclusion lives in `vitest.config.ts` instead.
+- Added `e2e/live.spec.ts`: plays the full loop against the deployed Pages URL
+  (desktop + mobile), so a broken Pages artifact fails locally instead of only
+  in a browser.
 - Performance: headed Chromium ~50 fps, headless SwiftShader ~24 fps (software
   rasterisation ceiling, not the app); frame-pacing e2e asserts against the
   headless ceiling so CI is stable. Pages switched to the Actions artifact
