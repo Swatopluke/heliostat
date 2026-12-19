@@ -14,6 +14,10 @@
   autosave; mobile topbar no longer overflows (fixes Playwright mobile e2e).
 - e2e full loop (deploy -> build -> launch -> arrive -> reload) green on desktop
   and mobile; vitest excludes e2e; store test rewritten to the real API.
+- Performance: headed Chromium ~50 fps, headless SwiftShader ~24 fps (software
+  rasterisation ceiling, not the app); frame-pacing e2e asserts against the
+  headless ceiling so CI is stable. Pages switched to the Actions artifact
+  (build_type=workflow) so the live URL serves the built bundle, not source.
 
 ## Unreleased
 - Walking skeleton: chart canvas, camera pan/zoom/pinch, time controls, autosave.
